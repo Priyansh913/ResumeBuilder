@@ -1,0 +1,223 @@
+/* RESET */
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* PAGE BACKGROUND */
+#container-res {
+    display: flex;
+    justify-content: center;
+    background: #eaeaea;
+    padding: 0;
+}
+
+/* MAIN RESUME (A4 SIZE) */
+.df-resume {
+    width: 794px;
+    min-height: auto; /* IMPORTANT: remove fixed height */
+    background: white;
+    color: black;
+    margin: 0 auto;
+    padding: 40px 40px; /* reduce from 50/60 */
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.4; /* slightly tighter */
+}
+
+/* NAME */
+.df-resume h1 {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+/* TITLE */
+.res-p {
+    text-align: center;
+    margin-top: 5px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* CONTACT INFO */
+.contact-info {
+    display: flex;
+    width: 100%;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    justify-content: space-evenly;
+    font-size: 14px;
+    padding: 14px 0;
+    margin-top: 25px;
+}
+
+.contact-info div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* SECTION SPACING */
+.res-summary,
+.res-education,
+.res-experience,
+.res-projects,
+.res-skills,
+.res-achievements,
+.res-languages,
+.res-hobbies {
+    margin-top: 20px;
+}
+
+/* SECTION TITLE */
+.res-h2 {
+    border-bottom: 1px solid black;
+    padding-bottom: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    color: black;
+}
+
+/* SUMMARY */
+.res-psummary {
+    font-size: 14px;
+    line-height: 1.7;
+    word-spacing: 1.5px;
+}
+
+/* GRID (Education / Experience / Projects) */
+.edu-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* LINKS */
+a {
+    color: black;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+/* LISTS */
+.res-achievements ul {
+    padding-left: 20px;
+    margin-top: 6px;
+}
+
+.res-achievements li {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+/* SKILLS TEXT */
+.res-skills p {
+    font-size: 14px;
+}
+
+/* LANGUAGES & HOBBIES */
+.lang-div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-left: 0;
+}
+
+.lang-div li {
+    list-style: disc;
+    margin-left: 18px;
+    font-size: 14px;
+    break-inside: avoid;
+}
+
+/* ========================= */
+/* ✅ PAGE BREAK CONTROL */
+/* ========================= */
+
+/* Avoid breaking important large sections */
+.res-education,
+.res-experience,
+.res-projects {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+/* Allow small sections to flow naturally */
+.res-summary,
+.res-skills,
+.res-achievements,
+.res-languages,
+.res-hobbies {
+    page-break-inside: auto;
+    break-inside: auto;
+}
+
+/* ========================= */
+/* BUTTONS */
+/* ========================= */
+
+.go-back {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 15px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    z-index: 1000;
+}
+
+.download-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    z-index: 1000;
+}
+
+/* Hover (optional, no color change) */
+.go-back:hover,
+.download-btn:hover {
+    opacity: 0.85;
+}
+
+/* ========================= */
+/* PRINT / PDF FIX */
+/* ========================= */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    #container-res {
+        background: white;
+    }
+
+    .df-resume {
+        margin: 0;
+        box-shadow: none;
+    }
+
+    /* Hide buttons in PDF */
+    .download-btn,
+    .go-back {
+        display: none;
+    }
+}

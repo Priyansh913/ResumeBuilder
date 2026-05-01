@@ -1,0 +1,161 @@
+.theme2 {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #eef2f7, #f8fafc);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#container-res {
+  width: 850px;
+  background: #ffffff;
+  padding: 50px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  border-top: 6px solid #2563eb;
+}
+
+/* HEADER */
+.h1 {
+  font-size: 34px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 1px;
+}
+
+.res-p {
+  font-size: 15px;
+  color: #6b7280;
+  margin-top: -5px;
+  margin-bottom: 15px;
+}
+
+/* CONTACT */
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  font-size: 14px;
+  color: #374151;
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 20px;
+}
+
+.contact-info div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* SECTION TITLE */
+.res-h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 25px;
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 12px;
+}
+
+.res-h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  height: 18px;
+  width: 4px;
+  background: #2563eb;
+  border-radius: 2px;
+}
+
+/* SUMMARY */
+.res-psummary {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.7;
+}
+
+/* GRID */
+.edu-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 18px;
+  font-size: 14px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: 0.2s ease;
+}
+
+.edu-grid:hover {
+  background: #f9fafb;
+}
+
+.edu-grid div {
+  color: #374151;
+}
+
+/* LINKS */
+a {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* SKILLS */
+.res-skills p {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.6;
+}
+
+/* LISTS */
+.res-achievements ul {
+  padding-left: 18px;
+}
+
+.res-achievements li {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+/* LANGUAGES & HOBBIES */
+.lang-div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lang-div li {
+  list-style: none;
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  #container-res {
+    width: 100%;
+    padding: 25px;
+  }
+
+  .edu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

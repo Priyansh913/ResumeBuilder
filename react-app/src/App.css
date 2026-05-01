@@ -1,0 +1,14 @@
+body {
+  margin: none;
+  padding: none;
+  background-color: black;
+  color: white;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.app-div {
+  display: flex;
+  flex-direction: column;
+}

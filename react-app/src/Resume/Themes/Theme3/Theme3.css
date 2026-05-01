@@ -1,0 +1,96 @@
+.t3-container {
+  display: flex;
+  width: 210mm;              
+  min-height: auto;        
+  margin: auto;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  background: white;
+  overflow: hidden;
+  color: black;
+}
+
+/* LEFT SIDEBAR */
+.t3-left {
+  width: 30%;
+  background-color: #1e293b;
+  color: white;
+  padding: 25px 20px;
+  box-sizing: border-box;
+}
+
+/* RIGHT SIDE */
+.t3-right {
+  width: 70%;
+  padding: 30px 25px;
+  background: #f8fafc;
+  box-sizing: border-box;
+}
+
+/* NAME + TITLE */
+.t3-name {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.t3-title {
+  font-size: 13px;
+  margin-bottom: 20px;
+  color: #cbd5f5;
+}
+
+/* SECTION */
+.t3-section {
+  margin-bottom: 18px;
+}
+
+.t3-section h2,
+.t3-section h3 {
+  font-size: 16px;
+  border-bottom: 1.5px solid #ccc;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  color: black;
+}
+
+/* TEXT */
+.t3-section p,
+.t3-section li {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* LIST */
+.t3-section ul {
+  padding-left: 18px;
+  margin: 0;
+}
+
+/* BLOCKS */
+.t3-block {
+  margin-bottom: 12px;
+}
+
+.t3-block h4 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.t3-block span {
+  font-size: 11px;
+  color: gray;
+}
+
+/* LINKS */
+.t3-block a {
+  font-size: 12px;
+  color: #2563eb;
+  word-break: break-all;
+}
+
+/* ICON ALIGNMENT */
+.t3-section p svg {
+  margin-right: 6px;
+  vertical-align: middle;
+}

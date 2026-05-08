@@ -55,22 +55,34 @@ function Getdetails(props) {
     setResume({ ...resume, skills: updated })
   }
 
-  const fetchDetails = () => {
-    const token = localStorage.getItem("token")
+  useEffect(() => {
+    const fetchDetails = async () => {
+      try {
+        const token = localStorage.getItem("token");
 
-    axios.get("http://localhost:8080/usrdetails", {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      })
-    .then((result) => {
-        setResume({...resume, personal: { 
-            ...resume.personal, 
-            fullname: result.data.fullname 
-        }})
-    })}
+        const result = await axios.get(
+          "https://my-backend-resumebuilder.onrender.com/usrdetails",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
 
-  useEffect (() => fetchDetails (), [])
+        setResume((prev) => ({
+          ...prev,
+          personal: {
+            ...prev.personal,
+            fullname: result.data.fullname,
+          },
+        }));
+      } catch (err) {
+        console.log(err);
+      }
+    };
+
+    fetchDetails();
+  }, []);
 
   const submitData = (e) => {
     e.preventDefault()
@@ -82,7 +94,7 @@ function Getdetails(props) {
 
     const token = localStorage.getItem("token")
 
-    axios.post('http://localhost:8080/save-user-details', resume, {
+    axios.post('https://my-backend-resumebuilder.onrender.com/save-user-details', resume, {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -178,13 +190,55 @@ function Getdetails(props) {
         ))}
 
         <h2>Achievements</h2>
-        <input placeholder="Add achievement" onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), setResume({ ...resume, achievements: [...resume.achievements, e.target.value] }), e.target.value = "")} />
+        <input placeholder="Add achievement" onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault()
+
+            const value = e.target.value.trim()
+            if (!value) return
+
+            setResume(prev => ({
+              ...prev,
+              achievements: [...prev.achievements, value]
+            }))
+
+            e.target.value = ""
+          }
+        }} />
 
         <h2>Languages</h2>
-        <input placeholder="Add language" onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), setResume({ ...resume, languages: [...resume.languages, e.target.value] }), e.target.value = "")} />
+        <input placeholder="Add language" onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault()
+
+            const value = e.target.value.trim()
+            if (!value) return
+
+            setResume(prev => ({
+              ...prev,
+              languages: [...prev.languages, value]
+            }))
+
+            e.target.value = ""
+          }
+        }} />
 
         <h2>Hobbies</h2>
-        <input placeholder="Add hobby" onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), setResume({ ...resume, hobbies: [...resume.hobbies, e.target.value] }), e.target.value = "")} /> <br /><br />
+        <input placeholder="Add hobby" onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault()
+
+            const value = e.target.value.trim()
+            if (!value) return
+
+            setResume(prev => ({
+              ...prev,
+              hobbies: [...prev.hobbies, value]
+            }))
+
+            e.target.value = ""
+          }
+        }} /> <br /><br />
 
         <button type="submit" className='getdetails-btn'>Submit</button>
       </form>

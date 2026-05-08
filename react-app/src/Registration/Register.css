@@ -65,7 +65,7 @@ body {
 }
 
 /* ===== INPUTS ===== */
-.register-box input[type="text"] {
+.register-box input[type="text"], input[type="password"] {
   width: 100%;
   padding: 12px; /* 🔥 tighter */
   margin: 8px 0;
@@ -123,4 +123,10 @@ body {
 
 .register-box a:hover {
   text-decoration: underline;
+}
+
+.error-text {
+  color: #f87171;
+  font-size: 13px;
+  margin-top: 8px;
 }

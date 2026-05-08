@@ -1,21 +1,12 @@
 import React from 'react'
-import Example from "./Images/Example3.png"
-import Getdetails from '../Resume/FillDetails/Getdetails'
-import { Link } from 'react-router-dom'
+import HeroImg from "./Images/Example3.png"
 import { WithNavigation } from '../utils/WithNavigation'
 import "./Hero.css"
 
 function Hero(props) {
-  const hasResume = localStorage.getItem("resumeData")
-
+    
   const createResume = () => {
-    if (hasResume) {
-        props.navigate("/resume")  
-    } 
-    else {
-        alert("Please fill details first!")
-        props.navigate("/getdetails")
-    }
+    props.navigate("/resume")  
   } 
 
   return (
@@ -35,7 +26,7 @@ function Hero(props) {
             </div>
         </div>
         <div className='hero-img'>
-            <img src={Example} />
+            <img src={HeroImg} alt="Resume preview" />
         </div>
     </div>
   )

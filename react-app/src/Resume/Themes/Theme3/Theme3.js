@@ -16,14 +16,14 @@ export default function Theme3({ data }) {
         <p className="t3-title">{data?.personal?.title}</p>
 
         <div className="t3-section">
-          <h3>Contact</h3>
+          <h3 style={{color: "#ccc"}}>Contact</h3>
           <p><FaPhoneAlt /> {data?.personal?.phone}</p>
           <p><MdEmail /> {data?.email}</p>
           <p><FaLocationDot /> {data?.personal?.address}</p>
         </div>
 
         <div className="t3-section">
-          <h3>Skills</h3>
+          <h3 style={{color: "#ccc"}}>Skills</h3>
           <ul>
             {data?.skills?.map((skill, i) => (
               <li key={i}>{skill}</li>
@@ -32,10 +32,19 @@ export default function Theme3({ data }) {
         </div>
 
         <div className="t3-section">
-          <h3>Languages</h3>
+          <h3 style={{color: "#ccc"}}>Languages</h3>
           <ul>
             {data?.languages?.map((lang, i) => (
               <li key={i}>{lang}</li>
+            ))}
+          </ul>
+        </div>
+
+      <div className="t3-section">
+          <h3 style={{color: "#ccc"}}>Hobbies</h3>
+          <ul>
+            {data?.hobbies?.map((hobby, i) => (
+              <li key={i}>{hobby}</li>
             ))}
           </ul>
         </div>

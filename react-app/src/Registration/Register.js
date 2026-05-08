@@ -3,6 +3,7 @@ import axios from "axios"
 import { WithNavigation } from '../utils/WithNavigation'
 import { Link } from 'react-router-dom'
 import "./Register.css"
+
 class Register extends Component {
   constructor(props) {
     super(props)
@@ -18,21 +19,33 @@ class Register extends Component {
 
   changeHandler = (e) => {
     this.setState({
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
+      errmsg: "" 
     })
   }
 
   onSubmit = async (e) => {
     e.preventDefault()
 
-    const temp = {
-      fullname: this.state.fullname,
-      email: this.state.email,
-      password: this.state.password
+    const { fullname, email, password } = this.state
+
+    if (!fullname || !email || !password) {
+      this.setState({ errmsg: "All fields are required" })
+      return
     }
 
+    if (password.length < 6) {
+      this.setState({ errmsg: "Password must be at least 6 characters" })
+      return
+    }
+
+    const temp = { fullname, email, password }
+
     try {
-      const result = await axios.post("http://localhost:8080/register", temp)
+      const result = await axios.post(
+        "https://my-backend-resumebuilder.onrender.com/register",
+        temp
+      )
 
       console.log(result.data)
 
@@ -40,15 +53,24 @@ class Register extends Component {
         posts: [...this.state.posts, temp],
         fullname: '',
         email: '',
-        password: ''
+        password: '',
+        errmsg: ""
       })
 
       this.props.navigate("/")
-      
       alert("User Registered Successfully")
+
     } catch (error) {
+      let message = "Something went wrong"
+
+      if (error.response) {
+        message = error.response.data.msg || "Registration failed"
+      } else if (error.request) {
+        message = "Server not responding"
+      }
+
+      this.setState({ errmsg: message })
       console.log(error)
-      this.setState({ errmsg: error.message })
     }
   }
 
@@ -61,13 +83,14 @@ class Register extends Component {
 
         <h1>Registration Form: </h1>
 
-        <form onSubmit={this.onSubmit}>
+        <form onSubmit={this.onSubmit} autoComplete="off">
           <input
             type="text"
             name="fullname"
             value={fullname}
             onChange={this.changeHandler}
             placeholder="ENTER FULL NAME"
+            autoComplete="off"
           /><br />
 
           <input
@@ -76,15 +99,21 @@ class Register extends Component {
             value={email}
             onChange={this.changeHandler}
             placeholder="ENTER EMAIL"
+            autoComplete="off"
           /><br />
 
           <input
-            type="text"
+            type="password"
             name="password"
             value={password}
             onChange={this.changeHandler}
             placeholder="ENTER PASSWORD"
+            autoComplete="off"
           /><br />
+
+          {this.state.errmsg && (
+            <p className="error-text">{this.state.errmsg}</p>
+          )}
 
           <input type="submit" value="Submit" />
         </form>

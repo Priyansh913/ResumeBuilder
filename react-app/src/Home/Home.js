@@ -1,12 +1,9 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { WithNavigation } from '../utils/WithNavigation'
 import "./Home.css"
 import Hero from '../Hero/Hero'
-import Logo from "./Images/Logo.png"
 
 function Home(props) {
-  const hasResume = localStorage.getItem("resumeData")
-
   const token = localStorage.getItem("token")
   const isLoggedIn = !!token
 
@@ -14,24 +11,11 @@ function Home(props) {
     <div className="home-container">
       <div className="navbar">
         <ul>
-          {/* <li className='logo-item'><img src={Logo} className='logo'/></li> */}
           <li>Home</li>
           <li>Templates</li>
           <li>Features</li>
           <li onClick={() => {
-            if (hasResume) {
-              const confirmEdit = window.confirm("You already filled details. Do you want to edit?")
-              
-              if (confirmEdit) {
-                props.navigate("/getdetails")
-              } 
-              else {
-                props.navigate("/resume")
-              }
-            } 
-            else {
-              props.navigate("/getdetails")
-            }
+            props.navigate("/resume")
           }}>
             Fill Details
           </li>

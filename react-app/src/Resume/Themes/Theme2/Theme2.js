@@ -3,7 +3,6 @@ import { FaPhoneAlt } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import "./Theme2.css"
-import { useNavigate } from 'react-router-dom'
 
 export default function Theme2({data}) {
   console.log(data)

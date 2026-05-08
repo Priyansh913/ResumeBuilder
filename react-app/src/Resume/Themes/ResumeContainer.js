@@ -16,7 +16,7 @@ export default function ResumeContainer() {
       const token = localStorage.getItem("token");
 
       axios
-        .get(`http://localhost:8080/specific-usr-detail/${id}`, {
+        .get(`https://my-backend-resumebuilder.onrender.com/specific-usr-detail/${id}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

@@ -1,214 +1,53 @@
-const { ObjectId } = require('mongodb')
-const express = require('express')
-const { MongoClient } = require('mongodb')
-const cors = require('cors')
-const url = "mongodb://localhost:27017/"
-const jwt = require('jsonwebtoken')
-const port = 8080
+require("dotenv").config()
+
+const express = require("express")
+const { MongoClient, ObjectId } = require("mongodb")
+const cors = require("cors")
+const jwt = require("jsonwebtoken")
+
 const app = express()
-
-const SECRET_KEY = 'priyansh1017'
-
-const client = new MongoClient(url)
-
-async function connectDB() {
-    try {
-        await client.connect();
-        console.log("MongoDB Connected");
-    } catch (err) {
-        console.error(err);
-    }
-}
-connectDB();
-
 app.use(cors())
 app.use(express.json())
-app.post('/register', async (req, res) => {
+
+const PORT = process.env.PORT || 8080
+const MONGO_URI = process.env.MONGO_URI
+const JWT_SECRET = process.env.JWT_SECRET
+
+// 🔐 safety checks
+if (!MONGO_URI) {
+    console.error("❌ MONGO_URI missing")
+    process.exit(1)
+}
+if (!JWT_SECRET) {
+    console.error("❌ JWT_SECRET missing")
+    process.exit(1)
+}
+
+const client = new MongoClient(MONGO_URI)
+let db
+
+// 🚀 START SERVER AFTER DB CONNECT
+async function startServer() {
     try {
-        const db = client.db("Project")
+        await client.connect()
+        db = client.db("Project")
+        console.log("MongoDB Connected 🔥")
 
-        const checkUsers = await db.collection("Users").findOne({ email: req.body.email })
-
-        if (checkUsers) {
-            return res.send("User Already Exists.")
-        }
-        
-        var data = {
-            fullname: req.body.fullname,
-            email: req.body.email,
-            password: req.body.password
-        }
-        const result = await db.collection("Users").insertOne(data)
-        console.log("Data inserted successfully");
-
-        res.json({
-            msg: "Data inserted successfully",
-            id: `Inserted ID: ${result.insertedId}`
+        app.listen(PORT, () => {
+            console.log(`Server running on ${PORT} 🚀`)
         })
-    } 
-    catch (error) {
-        console.log(error)
+
+    } catch (err) {
+        console.error("❌ DB ERROR:", err)
+        process.exit(1)
     }
-})
+}
 
-app.post("/login", async (req, res) => {
-    try {
-        const db = client.db("Project")
-        
-        const userInfo = {
-            email: req.body.email,
-            password: req.body.password
-        }
+startServer()
 
-        const findUser = await db.collection("Users").findOne({ email: userInfo.email })
+// ================= JWT =================
 
-        if (!findUser) {
-            return res.status(404).json({ msg: "No User found." })  
-        }
-
-        if (findUser.password !== userInfo.password) {
-            return res.status(401).json({ msg: "Incorrect Password." })
-        }
-
-        const token = jwt.sign({
-            userId: findUser._id,
-            email: findUser.email,
-            fullname: findUser.fullname 
-        }, SECRET_KEY, { expiresIn: "1h" })
-
-        return res.json({msg: "Login Successfully.", token})
-    } 
-    catch (error) {
-        console.log(error)
-    }
-})
-
-app.get("/usrdetails", verifyToken, (req, res) => {
-    if (!req.user.email) {
-        return res.send("User not Logged In")
-    }
-    return res.send(req.user.email)
-})
-
-
-// ------------- Resume Data Part -------------
-
-// Resume stored
-app.post('/save-user-details', verifyToken, async (req, res) => {
-    try {
-        const db = client.db("Project")
-
-        const usrDetails = {
-            ...req.body,
-            email: req.user.email
-        }
-
-        if (!usrDetails) {
-            return res.status(404).json({ msg: "No Data found." })  
-        }
-
-        var collection = await db.collection("userDetails").insertOne(usrDetails)
-
-        return res.send("Data Inserted Successfully.")
-    } catch (error) {
-        console.log(error)
-    }
-})
-
-app.get("/get-user-details", verifyToken, async (req, res) => {
-    try {
-        const db = client.db("Project")
-
-        var usrDetails = await db.collection("userDetails").find(
-            { email: req.user.email }).toArray()
-
-        if (usrDetails.length === 0) {
-            return res.send("No Data Found.")
-        }
-
-        return res.send(usrDetails)
-    } catch (error) {
-        console.log(error)
-    }
-})
-
-app.get("/specific-usr-detail/:id", verifyToken, async (req, res) => {
-    try {
-        const db = client.db("Project")
-        const id = req.params.id
-
-        const usrDetails = await db.collection("userDetails")
-            .findOne({ _id: new ObjectId(id) })
-
-        if (usrDetails.length === 0) {
-            return res.send("No Data Found.")
-        }
-
-        return res.send(usrDetails)
-    } catch (error) {
-        console.log(error)
-        res.status(500).send("Server Error")
-    }
-})
-
-app.put("/update-usr-details/:id", verifyToken, async (req, res) => {
-    try {
-        const db = client.db("Project")
-        const id = req.params.id
-        const data = req.body
-    
-        const usrDetails = await db.collection("userDetails")
-            .findOne({ _id: new ObjectId(id)})
-
-        if (!usrDetails) {
-            return res.send("No Data Found.")
-        }
-
-        const updatedData = await db.collection("userDetails")
-            .updateOne(
-                { _id: new ObjectId(id)}, 
-                { $set: data}
-            )
-        
-        res.json({
-            msg: "Data Updated Successfully",
-            modifiedCount: updatedData.modifiedCount
-        })
-    } 
-    catch (error) {
-        console.log(error)
-        res.status(500).send("Server Error")
-    }
-})
-
-app.delete("/delete-usr-detail/:id", verifyToken, async (req, res) => {
-    try {
-        const db = client.db("Project")
-        const id = req.params.id
-
-        const result = await db.collection("userDetails").deleteOne({ _id: new ObjectId(id) })
-
-        if (result.deletedCount === 0) {
-            return res.status(404).json({
-                msg: "No Data Found"
-            })
-        }
-
-        res.json({
-            msg: "Data Deleted Successfully",
-        })
-    } 
-    catch (error) {
-        console.log(error)
-        res.status(500).send("Server Error")
-    }
-})
-
-app.listen(port, () => {
-    console.log(`Server running on ${port} port.`)
-})
-
-function verifyToken (req, res, next) {
+function verifyToken(req, res, next) {
     const authHeader = req.headers["authorization"]
 
     if (!authHeader) {
@@ -218,11 +57,188 @@ function verifyToken (req, res, next) {
     const token = authHeader.split(" ")[1]
 
     try {
-        const decoded = jwt.verify(token, SECRET_KEY)
+        const decoded = jwt.verify(token, JWT_SECRET)
         req.user = decoded
-        next()    
-    } 
-    catch (error) {
-        return res.status(403).json({ msg: "Invalid Token" })
+        next()
+    } catch (error) {
+        return res.status(403).json({ msg: "Invalid token" })
     }
 }
+
+// ================= AUTH =================
+
+// Register
+app.post("/register", async (req, res) => {
+    try {
+        if (!db) return res.status(500).json({ msg: "DB not ready" })
+
+        const { fullname, email, password } = req.body
+
+        const existingUser = await db.collection("Users").findOne({ email })
+        if (existingUser) {
+            return res.status(400).json({ msg: "User already exists" })
+        }
+
+        const result = await db.collection("Users").insertOne({
+            fullname,
+            email,
+            password
+        })
+
+        res.json({
+            msg: "User registered successfully",
+            id: result.insertedId
+        })
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: "Server error", error: error.message })
+    }
+})
+
+// Login
+app.post("/login", async (req, res) => {
+    try {
+        if (!db) return res.status(500).json({ msg: "DB not ready" })
+
+        const { email, password } = req.body
+
+        const user = await db.collection("Users").findOne({ email })
+
+        if (!user) {
+            return res.status(404).json({ msg: "User not found" })
+        }
+
+        if (user.password !== password) {
+            return res.status(401).json({ msg: "Incorrect password" })
+        }
+
+        const token = jwt.sign({
+            userId: user._id,
+            email: user.email,
+            fullname: user.fullname
+        }, JWT_SECRET, { expiresIn: "1h" })
+
+        res.json({
+            msg: "Login successful",
+            token
+        })
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: "Server error", error: error.message })
+    }
+})
+
+// ================= USER =================
+
+app.get("/usrdetails", verifyToken, (req, res) => {
+    res.send(req.user.email)
+})
+
+// ================= RESUME =================
+
+// Save
+app.post("/save-user-details", verifyToken, async (req, res) => {
+    try {
+        if (!db) return res.status(500).json({ msg: "DB not ready" })
+
+        const data = {
+            ...req.body,
+            email: req.user.email
+        }
+
+        await db.collection("userDetails").insertOne(data)
+
+        res.send("Data inserted successfully")
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).send("Server error")
+    }
+})
+
+// Get all
+app.get("/get-user-details", verifyToken, async (req, res) => {
+    try {
+        if (!db) return res.status(500).json({ msg: "DB not ready" })
+
+        const data = await db.collection("userDetails")
+            .find({ email: req.user.email })
+            .toArray()
+
+        if (data.length === 0) {
+            return res.send("No data found")
+        }
+
+        res.send(data)
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).send("Server error")
+    }
+})
+
+// Get specific
+app.get("/specific-usr-detail/:id", verifyToken, async (req, res) => {
+    try {
+        if (!db) return res.status(500).json({ msg: "DB not ready" })
+
+        const data = await db.collection("userDetails")
+            .findOne({ _id: new ObjectId(req.params.id) })
+
+        if (!data) {
+            return res.send("No data found")
+        }
+
+        res.send(data)
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).send("Server error")
+    }
+})
+
+// Update
+app.put("/update-usr-details/:id", verifyToken, async (req, res) => {
+    try {
+        if (!db) return res.status(500).json({ msg: "DB not ready" })
+
+        const result = await db.collection("userDetails")
+            .updateOne(
+                { _id: new ObjectId(req.params.id) },
+                { $set: req.body }
+            )
+
+        res.json({
+            msg: "Updated successfully",
+            modifiedCount: result.modifiedCount
+        })
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).send("Server error")
+    }
+})
+
+// Delete
+app.delete("/delete-usr-detail/:id", verifyToken, async (req, res) => {
+    try {
+        if (!db) return res.status(500).json({ msg: "DB not ready" })
+
+        const result = await db.collection("userDetails")
+            .deleteOne({ _id: new ObjectId(req.params.id) })
+
+        if (result.deletedCount === 0) {
+            return res.status(404).json({ msg: "No data found" })
+        }
+
+        res.json({ msg: "Deleted successfully" })
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).send("Server error")
+    }
+})
+
+jo aa updated code che

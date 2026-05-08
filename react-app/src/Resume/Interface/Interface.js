@@ -1,16 +1,13 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
-import { Outlet, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { IoReader } from "react-icons/io5";
 import { MdEdit } from "react-icons/md";
 import { FaTrash } from 'react-icons/fa6';
 import "./Interface.css"
-import { FaT } from 'react-icons/fa6';
 
 export default function Interface() {
   const [data, setData] = useState([])
-  const [usrData, setUsrData] = useState([])
-  const [status, setStatus] = useState(false)
   const navigate = useNavigate()
   const token = localStorage.getItem("token")
 
@@ -19,18 +16,26 @@ export default function Interface() {
       navigate("/")
       return 
     }
-    axios.get("http://localhost:8080/get-user-details", {
+    axios.get("https://my-backend-resumebuilder.onrender.com/get-user-details", {
       headers: {
         Authorization: `Bearer ${token}` 
       }
     })  
-    .then ((res) => {
-        setData(res.data)
-    })
+      .then((res) => {
+        console.log("API Response:", res.data);
+
+        if (Array.isArray(res.data)) {
+          setData(res.data);
+        } else if (Array.isArray(res.data.data)) {
+          setData(res.data.data);
+        } else {
+          setData([]); 
+        }
+      })
     .catch ((error) => {
        return alert(error)
     })
-  }, [])
+  }, [navigate, token])
 
   // const displayUserDetails = (id) => {
   //   axios.get(`http://localhost:8080/specific-usr-detail/${id}`, {
@@ -58,7 +63,7 @@ export default function Interface() {
 
     if (!confirmDelete) return
 
-    axios.delete(`http://localhost:8080/delete-usr-detail/${id}`, {
+    axios.delete(`https://my-backend-resumebuilder.onrender.com/delete-usr-detail/${id}`, {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -103,6 +108,8 @@ export default function Interface() {
           </div>
         ))}
       </div>
+
+      <button className='add-btn' onClick={() => navigate("/home")}>Go Back</button>
     </div>
   )
 }

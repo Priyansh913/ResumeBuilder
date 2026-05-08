@@ -18,24 +18,36 @@ class Login extends Component {
 
   changeHandlers = (e) => {
     this.setState({
-        [e.target.name]: e.target.value
+        [e.target.name]: e.target.value,
+        errmsg: "" 
     })
   }
 
   onSubmit = (e) => {
     e.preventDefault()
 
+    if (!this.state.email || !this.state.password) {
+      this.setState({ errmsg: "All fields are required" })
+      return
+    }
+
+    if (this.state.password.length < 6) {
+      this.setState({ errmsg: "Password must be at least 6 characters" })
+      return
+    }
+
     const data = { 
         email: this.state.email, 
         password: this.state.password 
     }
 
-    axios.post("http://localhost:8080/login", data).then(
+    axios.post("https://my-backend-resumebuilder.onrender.com/login", data).then(
         (result) => {
             localStorage.setItem("token", result.data.token)
 
             this.setState({
-                isloggedIn: true
+                isloggedIn: true,
+                errmsg: ""
             })
 
             this.props.navigate(`/home`);
@@ -44,10 +56,20 @@ class Login extends Component {
             console.log(result)
         }
     ).catch ((err) => {
+        let message = "Something went wrong"
+
+        if (err.response) {
+            message = err.response.data.msg || "Invalid email or password"
+        } 
+        else if (err.request) {
+            message = "Server not responding"
+        }
+
         this.setState({
-            errmsg: err.message
+            errmsg: message
         })
-        alert(err)
+
+        alert(message)
         console.log(err)
     })
   }
@@ -73,7 +95,12 @@ class Login extends Component {
             value={this.state.password}
             onChange={this.changeHandlers}
             placeholder="ENTER PASSWORD"
+            autoComplete="off"
           /> <br /><br />
+
+          {this.state.errmsg && (
+            <p className="error-text">{this.state.errmsg}</p>
+          )}
 
           <input type="submit" value="Submit" />
         </form>

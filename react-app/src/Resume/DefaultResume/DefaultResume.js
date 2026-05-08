@@ -44,7 +44,7 @@ export default function DefaultResume() {
     if (!resume && id) {
       const token = localStorage.getItem("token")
 
-      axios.get(`http://localhost:8080/specific-usr-detail/${id}`, {
+      axios.get(`https://my-backend-resumebuilder.onrender.com/specific-usr-detail/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`
         }
